@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="Листва — уютная онлайн-библиотека. Выбирайте книгу и читайте прямо в браузере.">
+  <title>Листва — онлайн-библиотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Листва — на главную">
+      <span class="brand-mark" aria-hidden="true">л</span>
+      <span>листва</span>
+    </a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="nav-link active" href="#catalog">Каталог</a>
+      <a class="nav-link" href="#about">О библиотеке</a>
+    </nav>
+    <button class="saved-button" id="savedToggle" type="button" aria-pressed="false">
+      <span aria-hidden="true">♡</span>
+      <span>Избранное</span>
+      <span class="saved-count" id="savedCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Твоя тихая гавань</p>
+        <h1 id="heroTitle">Истории,<br>которые <em>остаются.</em></h1>
+        <p class="hero-description">Открой для себя любимые книги и читай где угодно — в своём ритме и без лишнего шума.</p>
+        <a class="primary-button" href="#catalog">Найти свою книгу <span aria-hidden="true">↗</span></a>
+        <div class="reader-note"><span class="reader-note-icon" aria-hidden="true">✳</span> Читай онлайн — это бесплатно</div>
+      </div>
+      <div class="hero-art" aria-label="Иллюстрация открытой книги">
+        <div class="sun-disc"></div>
+        <div class="floating-leaf leaf-one"></div>
+        <div class="floating-leaf leaf-two"></div>
+        <div class="book-shadow"></div>
+        <div class="open-book">
+          <div class="book-page page-left">
+            <span class="page-rule"></span><span class="page-rule"></span><span class="page-rule short"></span>
+            <span class="page-rule"></span><span class="page-rule"></span><span class="page-rule short"></span>
+          </div>
+          <div class="book-page page-right">
+            <span class="page-rule"></span><span class="page-rule short"></span>
+            <span class="page-rule"></span><span class="page-rule"></span><span class="page-rule short"></span>
+          </div>
+          <div class="book-spine"></div>
+        </div>
+        <div class="art-caption"><span>01</span> время для истории</div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog" aria-labelledby="catalogTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Выбирай и читай</p>
+          <h2 id="catalogTitle">Книжная полка</h2>
+        </div>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Поиск по книгам</span>
+          <input id="bookSearch" type="search" placeholder="Название или автор" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </label>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Фильтр по жанру">
+        <button class="filter-chip selected" type="button" data-filter="all" aria-pressed="true">Все книги <span>04</span></button>
+        <button class="filter-chip" type="button" data-filter="fairy" aria-pressed="false">Сказки</button>
+        <button class="filter-chip" type="button" data-filter="classic" aria-pressed="false">Классика</button>
+        <button class="filter-chip" type="button" data-filter="adventure" aria-pressed="false">Приключения</button>
+      </div>
+
+      <div class="book-grid" id="bookGrid">
+        <article class="book-card" data-category="fairy classic" data-title="Сказка о рыбаке и рыбке" data-author="Александр Пушкин" data-available="true">
+          <button class="favorite-button" type="button" aria-label="Добавить «Сказка о рыбаке и рыбке» в избранное" aria-pressed="false">♡</button>
+          <div class="book-cover cover-sea" aria-hidden="true">
+            <span class="cover-kicker">А. С. ПУШКИН</span>
+            <span class="cover-title">Сказка<br>о рыбаке<br>и рыбке</span>
+            <span class="cover-ornament">〰</span>
+            <span class="cover-edition">СКАЗКА</span>
+          </div>
+          <div class="book-info">
+            <div class="book-meta"><span>Сказка</span><span class="meta-dot"></span><span>10 мин</span></div>
+            <h3>Сказка о рыбаке и рыбке</h3>
+            <p class="book-author">Александр Пушкин</p>
+            <button class="read-button" type="button" data-read-book="fisherman">Читать онлайн <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+
+        <article class="book-card upcoming-card" data-category="classic" data-title="Капитанская дочка" data-author="Александр Пушкин">
+          <span class="favorite-placeholder" aria-hidden="true">♡</span>
+          <div class="book-cover cover-rose" aria-hidden="true">
+            <span class="cover-kicker">А. С. ПУШКИН</span>
+            <span class="cover-title">Капитанская<br>дочка</span>
+            <span class="cover-ornament">✳</span>
+            <span class="cover-edition">РОМАН</span>
+          </div>
+          <div class="book-info">
+            <div class="book-meta"><span>Классика</span><span class="meta-dot"></span><span>8 глав</span></div>
+            <h3>Капитанская дочка</h3>
+            <p class="book-author">Александр Пушкин</p>
+            <span class="coming-soon">Скоро на полке</span>
+          </div>
+        </article>
+
+        <article class="book-card upcoming-card" data-category="classic" data-title="Вечера на хуторе близ Диканьки" data-author="Николай Гоголь">
+          <span class="favorite-placeholder" aria-hidden="true">♡</span>
+          <div class="book-cover cover-night" aria-hidden="true">
+            <span class="cover-kicker">Н. В. ГОГОЛЬ</span>
+            <span class="cover-title">Вечера на<br>хуторе близ<br>Диканьки</span>
+            <span class="cover-ornament">☾</span>
+            <span class="cover-edition">ПОВЕСТИ</span>
+          </div>
+          <div class="book-info">
+            <div class="book-meta"><span>Классика</span><span class="meta-dot"></span><span>Повести</span></div>
+            <h3>Вечера на хуторе близ Диканьки</h3>
+            <p class="book-author">Николай Гоголь</p>
+            <span class="coming-soon">Скоро на полке</span>
+          </div>
+        </article>
+
+        <article class="book-card upcoming-card" data-category="adventure" data-title="Дубровский" data-author="Александр Пушкин">
+          <span class="favorite-placeholder" aria-hidden="true">♡</span>
+          <div class="book-cover cover-field" aria-hidden="true">
+            <span class="cover-kicker">А. С. ПУШКИН</span>
+            <span class="cover-title">Дубровский</span>
+            <span class="cover-ornament">✦</span>
+            <span class="cover-edition">ПОВЕСТЬ</span>
+          </div>
+          <div class="book-info">
+            <div class="book-meta"><span>Приключения</span><span class="meta-dot"></span><span>19 глав</span></div>
+            <h3>Дубровский</h3>
+            <p class="book-author">Александр Пушкин</p>
+            <span class="coming-soon">Скоро на полке</span>
+          </div>
+        </article>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>Ничего не нашлось. Попробуй изменить запрос или фильтр.</p>
+    </section>
+
+    <section class="about-strip" id="about">
+      <span class="about-icon" aria-hidden="true">✳</span>
+      <div><h2>Чтение — это маленькое путешествие.</h2><p>Устраивайся поудобнее. Твоя следующая история уже ждёт.</p></div>
+      <a href="#catalog" aria-label="Перейти к книгам">↑</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">л</span><span>листва</span></a>
+    <span>Тихое место для больших историй.</span>
+    <span>© 2026 Листва</span>
+  </footer>
+
+  <div class="reader-overlay" id="readerOverlay" hidden>
+    <section class="reader-dialog" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <header class="reader-header">
+        <button class="reader-close" id="closeReader" type="button" aria-label="Закрыть книгу">← <span>К библиотеке</span></button>
+        <div class="reader-book-label"><span>СЕЙЧАС ЧИТАЕШЬ</span><strong>Сказка о рыбаке и рыбке</strong></div>
+        <div class="reader-controls">
+          <button id="decreaseText" type="button" aria-label="Уменьшить размер текста">А−</button>
+          <button id="increaseText" type="button" aria-label="Увеличить размер текста">А+</button>
+        </div>
+      </header>
+      <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
+      <div class="reader-content" id="readerContent" tabindex="0" aria-label="Страницы книги">
+        <button class="page-arrow previous-page" id="previousPage" type="button" aria-label="Предыдущий разворот">←</button>
+        <div class="book-spread" id="bookSpread" aria-live="polite">
+          <section class="book-leaf left-leaf" aria-label="Левая страница">
+            <div class="page-text" id="leftPageText"></div>
+            <span class="printed-page-number" id="leftPageNumber"></span>
+          </section>
+          <span class="book-gutter" aria-hidden="true"></span>
+          <section class="book-leaf right-leaf" aria-label="Правая страница">
+            <div class="page-text" id="rightPageText"></div>
+            <span class="printed-page-number" id="rightPageNumber"></span>
+          </section>
+        </div>
+        <button class="page-arrow next-page" id="nextPage" type="button" aria-label="Следующий разворот">→</button>
+        <div class="reader-page-counter" id="pageCounter" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
